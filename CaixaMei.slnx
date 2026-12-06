@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CaixaMei.Api/CaixaMei.Api.csproj" />
+    <Project Path="src/CaixaMei.Application/CaixaMei.Application.csproj" />
+    <Project Path="src/CaixaMei.Domain/CaixaMei.Domain.csproj" />
+    <Project Path="src/CaixaMei.Infrastructure/CaixaMei.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CaixaMei.IntegrationTests/CaixaMei.IntegrationTests.csproj" />
+    <Project Path="tests/CaixaMei.UnitTests/CaixaMei.UnitTests.csproj" />
+  </Folder>
+</Solution>

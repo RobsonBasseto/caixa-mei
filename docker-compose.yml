@@ -1,0 +1,48 @@
+# Sobe tudo com: docker compose up --build
+# API + docs: http://localhost:8080/docs   ·   Painel: http://localhost:3000
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: caixamei
+      POSTGRES_PASSWORD: caixamei
+      POSTGRES_DB: caixamei
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U caixamei"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: src/CaixaMei.Api/Dockerfile
+    environment:
+      ConnectionStrings__Postgres: Host=db;Port=5432;Database=caixamei;Username=caixamei;Password=caixamei
+      Banco__AplicarMigrations: "true"
+      DataProtection__Diretorio: /keys
+      Cors__Origens__0: http://localhost:3000
+    ports:
+      - "8080:8080"
+    volumes:
+      - keys:/keys
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  keys:
